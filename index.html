@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Jaan! 🌷💜🐼</title>
+  
+  <!-- Fonts & Libraries -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --primary-tulip: #ff758f;
+      --secondary-tulip: #ffb3c1;
+      --lavender-main: #b19cd9;
+      --lavender-light: #e0d6e6;
+      --green-leaf: #7bc0a3;
+      --bg-dark: #0e0817;
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --text: #ffffff;
+      --text-muted: #e6daf0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 10%, #2f123a 0%, #150921 50%, var(--bg-dark) 100%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Glow Blobs */
+    .ambient-glow {
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseGlow 8s infinite alternate ease-in-out;
+    }
+    .glow-1 { top: -40px; left: -50px; background: rgba(255, 117, 143, 0.22); }
+    .glow-2 { bottom: 10%; right: -60px; background: rgba(177, 156, 217, 0.25); animation-delay: 3s; }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(1) translateY(0); opacity: 0.6; }
+      100% { transform: scale(1.3) translateY(30px); opacity: 1; }
+    }
+
+    /* Floating Petals & Hearts */
+    #background-elements {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -50px;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.15); opacity: 0; }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 24px 18px 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      animation: slideUpFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(28px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes slideUpFade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card:nth-child(1) { animation-delay: 0.1s; }
+    .glass-card:nth-child(2) { animation-delay: 0.25s; }
+    .glass-card:nth-child(3) { animation-delay: 0.4s; }
+    .glass-card:nth-child(4) { animation-delay: 0.55s; }
+    .glass-card:nth-child(5) { animation-delay: 0.7s; }
+    .glass-card:nth-child(6) { animation-delay: 0.85s; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding-top: 36px;
+    }
+
+    .panda-gif-hero {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      margin: 0 auto 10px;
+      display: block;
+      filter: drop-shadow(0 10px 20px rgba(255, 117, 143, 0.35));
+      animation: gentleBounce 2.4s infinite ease-in-out;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.03); }
+    }
+
+    .floral-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(177, 156, 217, 0.18);
+      border: 1px solid rgba(177, 156, 217, 0.45);
+      padding: 7px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--lavender-light);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+      animation: badgePulse 2s infinite ease-in-out;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(177, 156, 217, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(177, 156, 217, 0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.7rem;
+      line-height: 1.18;
+      background: linear-gradient(135deg, #ffffff 15%, var(--primary-tulip) 60%, var(--lavender-main) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      text-shadow: 0 10px 30px rgba(255, 117, 143, 0.2);
+    }
+
+    .hero-sub {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .gif-duo {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 14px;
+      border-radius: 20px;
+    }
+
+    .mini-gif-card {
+      text-align: center;
+      flex: 1;
+    }
+
+    .mini-gif-card img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+      transition: transform 0.3s;
+    }
+
+    .mini-gif-card:hover img {
+      transform: scale(1.15) rotate(4deg);
+    }
+
+    .mini-gif-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--lavender-light);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Cake */
+    .cake-box {
+      text-align: center;
+    }
+
+    .cake-svg-wrapper {
+      position: relative;
+      display: inline-block;
+      margin: 18px 0 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .cake-svg-wrapper:active {
+      transform: scale(0.96);
+    }
+
+    #pandaPeek {
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center bottom;
+      transform: translateY(22px) scale(0);
+    }
+
+    .cake-svg-wrapper.blown #pandaPeek {
+      transform: translateY(0) scale(1.1);
+    }
+
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 0.6s infinite alternate ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); filter: drop-shadow(0 0 6px #ffbe0b); }
+      100% { transform: scale(1.2) rotate(3deg); filter: drop-shadow(0 0 16px #fb5607); }
+    }
+
+    .flame.blown-out {
+      opacity: 0;
+      transform: scale(0.1) translateY(-25px);
+      pointer-events: none;
+    }
+
+    .cake-btn {
+      background: linear-gradient(45deg, #c9184a, var(--primary-tulip), #b19cd9);
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease infinite;
+      border: none;
+      color: white;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 16px 32px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 77, 109, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      max-width: 320px;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      text-align: center;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* ----------------------------------------------------
+       FEATURE 1: LOVE COUPONS
+    ---------------------------------------------------- */
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .coupon-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px dashed rgba(255, 179, 193, 0.4);
+      border-radius: 18px;
+      padding: 16px 18px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .coupon-card:active {
+      transform: scale(0.98);
+    }
+
+    .coupon-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 1;
+    }
+
+    .coupon-icon {
+      font-size: 1.7rem;
+      background: rgba(255, 77, 109, 0.2);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 117, 143, 0.4);
+      flex-shrink: 0;
+    }
+
+    .coupon-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .coupon-sub {
+      font-size: 0.8rem;
+      color: var(--lavender-light);
+      margin-top: 3px;
+    }
+
+    .coupon-action {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: var(--secondary-tulip);
+      font-weight: 600;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    /* Redeemed Stamp Effect */
+    .stamp {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-12deg) scale(2);
+      color: #ff3366;
+      border: 3px solid #ff3366;
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+      background: rgba(14, 8, 23, 0.8);
+      z-index: 2;
+    }
+
+    .coupon-card.redeemed {
+      border-color: rgba(255, 51, 102, 0.6);
+      background: rgba(255, 51, 102, 0.08);
+    }
+
+    .coupon-card.redeemed .stamp {
+      opacity: 1;
+      transform: translateY(-50%) rotate(-12deg) scale(1);
+    }
+
+    .coupon-card.redeemed .coupon-action {
+      display: none;
+    }
+
+    /* ----------------------------------------------------
+       FEATURE 2: "OPEN WHEN..." VIRTUAL ENVELOPES
+    ---------------------------------------------------- */
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .envelope-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(177, 156, 217, 0.3);
+      border-radius: 20px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .envelope-card:hover, .envelope-card:active {
+      transform: translateY(-4px) scale(1.02);
+      background: rgba(177, 156, 217, 0.12);
+      border-color: var(--primary-tulip);
+    }
+
+    .envelope-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      display: block;
+      animation: softWiggle 3s infinite ease-in-out;
+    }
+
+    @keyframes softWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+    }
+
+    .envelope-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .envelope-hint {
+      font-size: 0.72rem;
+      color: var(--secondary-tulip);
+      margin-top: 6px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Modal / Letter Popup */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 5, 18, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-popup {
+      background: linear-gradient(145deg, #24112e 0%, #150921 100%);
+      border: 1px solid rgba(255, 179, 193, 0.35);
+      border-radius: 26px;
+      padding: 28px 22px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      position: relative;
+      transform: scale(0.85);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-overlay.active .letter-popup {
+      transform: scale(1);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popup-badge {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .popup-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #ff9ebb;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .popup-body {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #f3e9f7;
+      font-style: italic;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .popup-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      color: var(--secondary-tulip);
+      text-align: right;
+    }
+
+    /* Reasons list */
+    .icon-list-item {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 5px solid var(--lavender-main);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      border-radius: 0 16px 16px 0;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      line-height: 1.5;
+      transition: transform 0.3s ease;
+    }
+
+    .icon-list-item:hover, .icon-list-item:active {
+      transform: translateX(6px);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* khadus Signature */
+    .khadus-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 2.3rem;
+      margin-top: 24px;
+      color: #ffb3c1;
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    .khadus-sub {
+      font-size: 1.6rem;
+      color: #e0d6e6;
+      display: block;
+    }
+
+    /* Music Player */
+    .music-player {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(26, 14, 38, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      border-radius: 50px;
+      padding: 12px 20px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .music-waves {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .music-bar {
+      width: 3px;
+      height: 100%;
+      background: var(--primary-tulip);
+      border-radius: 2px;
+      animation: barJump 1s infinite ease-in-out;
+    }
+    .music-bar:nth-child(2) { animation-delay: 0.2s; height: 70%; }
+    .music-bar:nth-child(3) { animation-delay: 0.4s; height: 90%; }
+
+    @keyframes barJump {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glow -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Background Floating Emojis -->
+  <div id="background-elements"></div>
+
+  <!-- Music Toggle -->
+  <div class="music-player" id="musicToggle">
+    <div class="music-waves">
+      <div class="music-bar"></div>
+      <div class="music-bar"></div>
+      <div class="music-bar"></div>
+    </div>
+    <span id="musicText">Tap for Music 🎶</span>
+    <audio id="bgSong" loop preload="auto">
+      <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1452140eb8.mp3?filename=ambient-piano-for-romantic-scenes-111358.mp3" type="audio/mp3">
+    </audio>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- Hero Card -->
+    <div class="glass-card hero">
+      <img class="panda-gif-hero" src="https://media.giphy.com/media/EatwJZRUIv41G/giphy.gif" alt="Cute Panda Sending Love">
+      <br>
+      <span class="floral-badge">🌷 Tulips & Lavender For You 💜</span>
+      <h1>Happy Birthday, Jaan! 💖</h1>
+      <p class="hero-sub">To the sweetest person in my world, blooming brighter than spring tulips and smelling sweeter than wild lavender. Today is all about celebrating you!</p>
+      </div>
+
+    <!-- Interactive Candle & Panda Cake -->
+    <div class="glass-card cake-box">
+      <h2 style="font-family:'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 6px;">Make a Birthday Wish, Jaan!</h2>
+      <p style="font-size: 0.9rem; color: var(--text-muted);">Blow the candle to pop the surprises & find a friend 🎂🐼</p>
+
+      <div class="cake-svg-wrapper" id="cakeWrapper" onclick="blowCandle()">
+        <svg width="190" height="190" viewBox="0 0 120 120">
+          <ellipse cx="60" cy="95" rx="42" ry="14" fill="#66518a" />
+          <path d="M 18 80 Q 60 95 102 80 L 102 95 Q 60 110 18 95 Z" fill="#957dc2" />
+          <ellipse cx="60" cy="80" rx="42" ry="14" fill="#a88dcf" />
+          
+          <path d="M 30 55 Q 60 68 90 55 L 90 70 Q 60 83 30 70 Z" fill="#ff4d6d" />
+          <ellipse cx="60" cy="55" rx="30" ry="10" fill="#ff9ebb" />
+          
+          <g id="pandaPeek" transform="translate(60, 52) scale(0)">
+            <circle cx="0" cy="-12" r="14" fill="#ffffff" />
+            <circle cx="-10" cy="-22" r="5" fill="#2d2d2d" />
+            <circle cx="10" cy="-22" r="5" fill="#2d2d2d" />
+            <ellipse cx="-5" cy="-14" rx="3.5" ry="4" fill="#2d2d2d" />
+            <circle cx="-5" cy="-14" r="1.5" fill="#ffffff" />
+            <ellipse cx="5" cy="-14" rx="3.5" ry="4" fill="#2d2d2d" />
+            <circle cx="5" cy="-14" r="1.5" fill="#ffffff" />
+            <circle cx="0" cy="-8" r="2.5" fill="#2d2d2d" />
+            <ellipse cx="-8" cy="-8" rx="2.5" ry="1.5" fill="#ff758f" opacity="0.6" />
+            <ellipse cx="8" cy="-8" rx="2.5" ry="1.5" fill="#ff758f" opacity="0.6" />
+          </g>
+          
+          <rect x="58" y="32" width="4" height="16" rx="2" fill="#ffd166" />
+          <g id="cakeFlame" class="flame">
+            <path d="M 60 18 C 55 25 55 30 60 32 C 65 30 65 25 60 18 Z" fill="#ffbe0b" />
+            <circle cx="60" cy="27" r="2" fill="#fff" />
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <button class="cake-btn" id="blowBtn" onclick="blowCandle()">Make a Wish & Tap! 🎈✨</button>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- NEW SECTION 1: LOVE COUPONS (TAP TO REDEEM) -->
+    <!-- ============================================ -->
+    <div class="glass-card">
+      <h2 class="section-title">Special Birthday Coupons 🎟️</h2>
+      <p class="section-subtitle">Redeemable anytime with Mr. khadus (Tap to redeem!)</p>
+
+      <div class="coupons-grid">
+        <!-- Coupon 1 -->
+        <div class="coupon-card" onclick="redeemCoupon(this)">
+          <div class="coupon-left">
+            <div class="coupon-icon">💆‍♀️</div>
+            <div>
+              <div class="coupon-title">1x Free Back / Head Massage</div>
+              <div class="coupon-sub">Zero complaints, maximum pampering</div>
+            </div>
+          </div>
+          <div class="coupon-action">Tap to Use 🎁</div>
+          <div class="stamp">REDEEMED!</div>
+        </div>
+
+        <!-- Coupon 2 -->
+        <div class="coupon-card" onclick="redeemCoupon(this)">
+          <div class="coupon-left">
+            <div class="coupon-icon">🍦</div>
+            <div>
+              <div class="coupon-title">1x Midnight Food / Ice Cream Drive</div>
+              <div class="coupon-sub">Anytime cravings, driver khadus is ready</div>
+            </div>
+          </div>
+          <div class="coupon-action">Tap to Use 🎁</div>
+          <div class="stamp">REDEEMED!</div>
+        </div>
+
+        <!-- Coupon 3 -->
+        <div class="coupon-card" onclick="redeemCoupon(this)">
+          <div class="coupon-left">
+            <div class="coupon-icon">👑</div>
+            <div>
+              <div class="coupon-title">1x Win Any Argument Automatically</div>
+              <div class="coupon-sub">Mr. khadus admits he was 100% wrong</div>
+            </div>
+          </div>
+          <div class="coupon-action">Tap to Use 🎁</div>
+          <div class="stamp">REDEEMED!</div>
+        </div>
+
+        <!-- Coupon 4 -->
+        <div class="coupon-card" onclick="redeemCoupon(this)">
+          <div class="coupon-left">
+            <div class="coupon-icon">🎬</div>
+            <div>
+              <div class="coupon-title">1x Unlimited Cuddles & Movie of Choice</div>
+              <div class="coupon-sub">You pick the movie, no skipping permitted</div>
+            </div>
+          </div>
+          <div class="coupon-action">Tap to Use 🎁</div>
+          <div class="stamp">REDEEMED!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- NEW SECTION 2: "OPEN WHEN..." VIRTUAL ENVELOPES 💌 -->
+    <!-- ==================================================== -->
+    <div class="glass-card">
+      <h2 class="section-title">"Open When..." Envelopes 💌</h2>
+      <p class="section-subtitle">A collection of secret messages just for your heart</p>
+
+      <div class="envelopes-grid">
+        <!-- Envelope 1 -->
+        <div class="envelope-card" onclick="openEnvelope('miss')">
+          <span class="envelope-icon">🌧️</span>
+          <div class="envelope-label">Open when you miss me</div>
+          <span class="envelope-hint">Tap to open</span>
+        </div>
+
+        <!-- Envelope 2 -->
+        <div class="envelope-card" onclick="openEnvelope('annoyed')">
+          <span class="envelope-icon">😤</span>
+          <div class="envelope-label">When Mr. khadus is annoying</div>
+          <span class="envelope-hint">Tap to open</span>
+        </div>
+
+        <!-- Envelope 3 -->
+        <div class="envelope-card" onclick="openEnvelope('sleep')">
+          <span class="envelope-icon">😴</span>
+          <div class="envelope-label">Open when you can’t sleep</div>
+          <span class="envelope-hint">Tap to open</span>
+        </div>
+
+        <!-- Envelope 4 -->
+        <div class="envelope-card" onclick="openEnvelope('pretty')">
+          <span class="envelope-icon">🌸</span>
+          <div class="envelope-label">When you need a reminder</div>
+          <span class="envelope-hint">Tap to open</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bouquet of Reasons -->
+    <div class="glass-card">
+      <h2 style="font-family:'Playfair Display', serif; font-size: 1.5rem; text-align: center; margin-bottom: 20px;">A Bouquet of Reasons Why I Adore You</h2>
+      
+      <div class="icon-list-item">
+        <i class="fas fa-heart" style="color: var(--primary-tulip); font-size: 1.3rem;"></i>
+        <span>Your smile blooms brighter than any fresh tulip on a sunny morning.</span>
+      </div>
+      <div class="icon-list-item" style="border-left-color: var(--secondary-tulip);">
+        <i class="fas fa-leaf" style="color: var(--green-leaf); font-size: 1.3rem;"></i>
+        <span>Your calming hugs bring pure peace, soothing like fields of lavender.</span>
+      </div>
+      <div class="icon-list-item" style="border-left-color: var(--lavender-light);">
+        <i class="fas fa-paw" style="color: var(--lavender-main); font-size: 1.3rem;"></i>
+        <span>You are my cute, soft, irreplaceable panda who makes every day magical.</span>
+      </div>
+      <div class="icon-list-item" style="border-left-color: white;">
+        <i class="fas fa-infinity" style="color: white; font-size: 1.3rem;"></i>
+        <span>Just having you in my life makes everything complete and meaningful.</span>
+      </div>
+    </div>
+    <!-- Love Letter with Mr. khadus Sign-Off -->
+    <div class="glass-card">
+      <div style="display:flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px;">
+        <h3 style="font-family:'Playfair Display', serif; font-size: 1.7rem; color: #ff9ebb;">Dearest Jaan,</h3>
+        <span style="font-size: 1.6rem; animation: gentleBounce 2s infinite ease-in-out; display: inline-block;">💜🌷🐼</span>
+      </div>
+      <p style="font-size: 1.05rem; line-height: 1.8; color: #f0e6f5; font-style: italic;">
+        Happy Birthday, Jaan! No words will ever fully capture how deeply grateful I am to celebrate another year of your beautiful life. You bring peace, pure warmth, laughter, and endless sunshine into my days.
+        <br><br>
+        May this new chapter bring you all the gentle moments, triumphant victories, delicious treats, and heartfelt dreams you hold. I promise to always stand by you, protect your smile, and love you more through every tomorrow.
+      </p>
+      
+      <div class="khadus-sign">
+        Forever yours, with all my heart ❤️
+        <span class="khadus-sub">— From Mr. Khadus 🐼✨</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- POPUP MODAL FOR "OPEN WHEN" LETTERS -->
+  <div class="modal-overlay" id="letterModal" onclick="closeEnvelope(event)">
+    <div class="letter-popup" onclick="event.stopPropagation()">
+      <button class="close-modal" onclick="closeModalDirect()">&times;</button>
+      <div class="popup-badge" id="modalEmoji">💌</div>
+      <h3 class="popup-title" id="modalTitle">Letter Title</h3>
+      <p class="popup-body" id="modalContent">Letter content goes here...</p>
+      <div class="popup-sign">— Mr. Khadus 🐼❤️</div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Floating Flower Petals, Tulips & Hearts
+    const backgroundContainer = document.getElementById('background-elements');
+    const floatSymbols = ['❤️', '🌸', '✨', '💜', '🌷', '🐾', '💕', '🌿'];
+
+    function createFloatingElement() {
+      const el = document.createElement('div');
+      el.className = 'floater';
+      el.innerText = floatSymbols[Math.floor(Math.random() * floatSymbols.length)];
+      
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 16 + 14) + 'px';
+      el.style.animationDuration = (Math.random() * 5 + 6) + 's';
+      
+      backgroundContainer.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, 11000);
+    }
+    setInterval(createFloatingElement, 400);
+
+    // 2. Birthday Cake Candle Interaction
+    let candleBlown = false;
+    function blowCandle() {
+      const flame = document.getElementById('cakeFlame');
+      const btn = document.getElementById('blowBtn');
+      const cakeWrapper = document.getElementById('cakeWrapper');
+
+      if (!candleBlown) {
+        flame.classList.add('blown-out');
+        candleBlown = true;
+        cakeWrapper.classList.add('blown');
+        btn.innerText = "Happy Birthday Jaan! Wish Granted! 🎉🐼";
+
+        fireConfetti();
+      } else {
+        flame.classList.remove('blown-out');
+        candleBlown = false;
+        cakeWrapper.classList.remove('blown');
+        btn.innerText = "Make a Wish & Tap! 🎈✨";
+      }
+    }
+
+    function fireConfetti() {
+      const duration = 3.5 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 6, angle: 60, spread: 65, origin: { x: 0 },
+          colors: ['#ff758f', '#ffb3c1', '#b19cd9', '#7bc0a3', '#ffd166', '#ffffff']
+        });
+        confetti({
+          particleCount: 6, angle: 120, spread: 65, origin: { x: 1 },
+          colors: ['#ff758f', '#ffb3c1', '#b19cd9', '#7bc0a3', '#ffd166', '#ffffff']
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+
+    // 3. COUPONS LOGIC
+    function redeemCoupon(element) {
+      if (!element.classList.contains('redeemed')) {
+        element.classList.add('redeemed');
+        confetti({
+          particleCount: 25,
+          spread: 50,
+          origin: { y: 0.7 }
+        });
+      }
+    }
+
+    // 4. "OPEN WHEN..." ENVELOPE LETTERS LOGIC
+    const letters = {
+      miss: {
+        emoji: '🌧️',
+        title: 'Open When You Miss Me',
+        content: 'Whenever you feel lonely or miss my presence, close your eyes and remember how tightly I hold you. No matter how far apart we are or what we are doing, my heart is always sitting right beside yours, loving you quietly.'
+      },
+      annoyed: {
+        emoji: '😤',
+        title: 'When Mr. khadus is Annoying',
+        content: 'Okay okay, I admit it! Your Mr. khadus can be stubborn, clumsy, and downright irritating at times. Take a deep breath, smile, and remember that even when he is being annoying, he is 10,000% hopelessly head-over-heels in love with you.'
+      },
+      sleep: {
+        emoji: '😴',
+        title: 'Open When You Can’t Sleep',
+        content: 'Put your phone on night mode, curl under your blanket, and take a deep breath. Imagine a calm field of blooming lavender swaying in the night breeze. You are safe, you are loved, and tomorrow is waiting for your smile. Goodnight my Jaan.'
+      },
+      pretty: {
+        emoji: '🌸',
+        title: 'A Gentle Reminder',
+        content: 'In case nobody reminded you today: you are breathtaking. Inside and out, your kindness, that little crinkle when you laugh, and your pure heart make you the most gorgeous soul I have ever known. Never forget that.'
+      }
+    };
+
+    function openEnvelope(type) {
+      const letter = letters[type];
+      document.getElementById('modalEmoji').innerText = letter.emoji;
+      document.getElementById('modalTitle').innerText = letter.title;
+      document.getElementById('modalContent').innerText = letter.content;
+      document.getElementById('letterModal').classList.add('active');
+    }
+
+    function closeEnvelope(event) {
+      document.getElementById('letterModal').classList.remove('active');
+    }
+
+    function closeModalDirect() {
+      document.getElementById('letterModal').classList.remove('active');
+    }
+
+    // 5. Music Player
+    const musicBtn = document.getElementById('musicToggle');
+    const bgSong = document.getElementById('bgSong');
+    const musicText = document.getElementById('musicText');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        bgSong.play().then(() => {
+          isPlaying = true;
+          musicText.innerText = "Playing for Jaan 🎶";
+        }).catch(err => {
+          console.log("Audio playback error:", err);
+          musicText.innerText = "Tap again 🎵";
+        });
+      } else {
+        bgSong.pause();
+        isPlaying = false;
+        musicText.innerText = "Play Song 🎵";
+      }
+    });
+  </script>
+</body>
+</html>
